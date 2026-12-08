@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Box, Typography, Chip, Grid, Card } from "@mui/material";
+import { Container, Box, Typography, Grid, Card } from "@mui/material";
 
 const WhatIsAutism = () => (
   <Container
@@ -7,22 +7,25 @@ const WhatIsAutism = () => (
     sx={{ py: { xs: 4, md: 8 }, px: { xs: 2, sm: 3, md: 4 } }}
   >
     <Box sx={{ textAlign: "center", mb: 8 }}>
-      <Chip
-        label="What is Autism?"
-        color="primary"
-        sx={{ mb: 3, fontSize: "0.875rem", fontWeight: 600 }}
-      />
       <Typography
-        variant="h2"
+        component="p"
+        sx={{
+          mb: 1.5,
+          color: "primary.dark",
+          fontSize: "0.85rem",
+          fontWeight: 700,
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+        }}
+      >
+        Information and understanding
+      </Typography>
+      <Typography
+        variant="h1"
+        component="h1"
         gutterBottom
         sx={{
-          fontWeight: 700,
           mb: 3,
-          background:
-            "linear-gradient(135deg, #6495ED 0%, #BFD7FF 100%)",
-          backgroundClip: "text",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
         }}
       >
         What is Autism?
@@ -37,7 +40,7 @@ const WhatIsAutism = () => (
       </Typography>
     </Box>
     <Grid container spacing={4} justifyContent="center">
-      <Grid item xs={12} md={8}>
+      <Grid size={{ xs: 12, md: 8 }}>
         <Card
           sx={{
             p: 4,

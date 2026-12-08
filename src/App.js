@@ -14,14 +14,16 @@ import OurApproach from './pages/our-approach';
 import PrivacyPolicy from './pages/privacy';
 import Terms from './pages/terms';
 import Accessibility from './pages/accessibility';
+import HowWeCanHelp from './pages/how-we-can-help';
 import ScrollToTop from './components/ScrollToTop';
+import FloatingContact from './components/FloatingContact';
 
 const PageWrapper = ({ children }) => {
   const location = useLocation();
   const isHome = location.pathname === '/';
   
   return (
-    <Box sx={{ pt: isHome ? 0 : { xs: 12, md: 14 } }}>
+    <Box sx={{ pt: isHome ? 0 : { xs: 10, md: 11 } }}>
       {children}
     </Box>
   );
@@ -61,6 +63,11 @@ function App() {
                 <Services />
               </PageWrapper>
             } />
+            <Route path="/how-we-can-help" element={
+              <PageWrapper>
+                <HowWeCanHelp />
+              </PageWrapper>
+            } />
             <Route path="/contact" element={
               <PageWrapper>
                 <Contact />
@@ -89,6 +96,7 @@ function App() {
           </Routes>
         </Box>
         <Footer />
+        <FloatingContact />
       </Router>
     </ThemeProvider>
   );

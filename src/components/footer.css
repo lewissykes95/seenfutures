@@ -1,9 +1,17 @@
-.footer-link {
-  color: rgba(0, 0, 0, 0.6) !important;  /* This matches MUI's text.secondary color */
+.footer-link,
+.footer-contact-link {
+  color: #586779;
+  text-decoration: none;
+  transition: color 160ms ease;
 }
 
-.footer-link:hover {
-  color: #1976d2 !important;  /* This matches MUI's primary.main color */
-  transform: translateX(8px);
-  text-shadow: 0 0 0.5px currentColor;
+.footer-link:hover,
+.footer-contact-link:hover {
+  color: #255a9b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-contact-link {
+  overflow-wrap: anywhere;
 }

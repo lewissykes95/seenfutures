@@ -1,5 +1,5 @@
 // src/pages/Faq.jsx
-import { Box, Typography, Accordion, AccordionSummary, AccordionDetails, Container, Chip, Grid, Card } from '@mui/material';
+import { Box, Typography, Accordion, AccordionSummary, AccordionDetails, Container, Button, Grid, Card } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { Link } from 'react-router-dom';
 
@@ -80,33 +80,31 @@ const faqs = [
 
 const Faq = () => (
 	<Container maxWidth="lg" sx={{ py: { xs: 4, md: 8 }, px: { xs: 2, sm: 3, md: 4 } }}>
-		<Box sx={{ textAlign: 'center', mb: 8 }}>
-			<Chip
-				label="Frequently Asked Questions (FAQ)"
-				color="primary"
-				sx={{ mb: 3, fontSize: '0.875rem', fontWeight: 600 }}
-			/>
+		<Box sx={{ textAlign: 'center', mb: 6 }}>
 			<Typography
-				variant="h2"
+				component="p"
+				sx={{ mb: 1, color: 'primary.dark', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}
+			>
+				Helpful information
+			</Typography>
+			<Typography
+				variant="h1"
+				component="h1"
 				gutterBottom
 				sx={{
 					fontWeight: 700,
 					mb: 3,
-					background: 'linear-gradient(135deg, #6495ED 0%, #BFD7FF 100%)',
-					backgroundClip: 'text',
-					WebkitBackgroundClip: 'text',
-					WebkitTextFillColor: 'transparent',
 				}}
 			>
-				FAQ
+				Frequently asked questions
 			</Typography>
-			<Typography variant="h5" color="text.secondary" sx={{ maxWidth: '700px', mx: 'auto', mb: 4 }}>
-				About Our Services
+			<Typography variant="h5" color="text.secondary" sx={{ maxWidth: '700px', mx: 'auto', mb: 2, fontWeight: 400 }}>
+				Answers about our services and the support we offer.
 			</Typography>
 		</Box>
 		<Grid container spacing={4} justifyContent="center">
 			{faqs.map((faq, idx) => (
-				<Grid item xs={12} md={8} key={idx} sx={{ display: 'flex', justifyContent: 'center' }}>
+				<Grid size={{ xs: 12, md: 10 }} key={idx} sx={{ display: 'flex', justifyContent: 'center' }}>
 					<Card
 						sx={{
 							p: 2,
@@ -114,7 +112,8 @@ const Faq = () => (
 							border: '1px solid rgba(107, 115, 255, 0.1)',
 							background:
 								'linear-gradient(135deg, rgba(107, 115, 255, 0.03) 0%, rgba(255, 107, 157, 0.03) 100%)',
-							width: 1000,
+							width: '100%',
+							maxWidth: 920,
 						}}
 					>
 						<Accordion sx={{ boxShadow: 'none', background: 'transparent' }}>
@@ -140,14 +139,15 @@ const Faq = () => (
 			<Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
 				Reach out for a free consultation or to discuss your family’s needs in detail.
 			</Typography>
-			<Chip
-				label="Send us a message"
+			<Button
 				color="primary"
+				variant="contained"
 				to="/contact"
 				component={Link}
-				clickable
-				sx={{ fontSize: '1rem', fontWeight: 600, px: 3, py: 2 }}
-			/>
+				sx={{ fontSize: '1rem', fontWeight: 600, px: 3, py: 1.5 }}
+			>
+				Send us a message
+			</Button>
 		</Box>
 	</Container>
 );
