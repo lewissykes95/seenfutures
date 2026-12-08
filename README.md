@@ -15,7 +15,7 @@ Seen Futures is a modern web application providing compassionate, evidence-based
 - Home
 - About (Meet Emily, credentials, values)
 - What is Autism?
-- Our Approach
+- The Approach
 - Services
 - Contact
 - FAQ

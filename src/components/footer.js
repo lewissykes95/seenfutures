@@ -1,343 +1,142 @@
-import { 
-  Box, 
-  Typography, 
+import {
+  Box,
   Container,
+  Divider,
   Grid,
   IconButton,
   Stack,
-  Divider
+  Typography,
 } from '@mui/material';
+import { Email, Facebook, Instagram, LocationOn, Phone } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
-import { 
-  Email, 
-  Phone, 
-  LocationOn,
-  Facebook,
-  Instagram,
-  LinkedIn
-} from '@mui/icons-material';
 import './footer.css';
 
+const quickLinks = [
+  { name: 'About', path: '/about' },
+  { name: 'The approach', path: '/our-approach' },
+  { name: 'Services', path: '/services' },
+  { name: 'How we can help', path: '/how-we-can-help' },
+  { name: 'FAQs', path: '/faq' },
+  { name: 'Contact', path: '/contact' },
+];
+
 const Footer = () => (
-  <Box 
+  <Box
     component="footer"
-    sx={{ 
-      bgcolor: 'background.paper',
-      position: 'relative',
-      overflow: 'hidden',
-      mt: 8,
-      py: 8,
-      '&::before': {
-        content: '""',
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: '1px',
-        background: 'linear-gradient(90deg, transparent, rgba(100, 149, 237, 0.2), transparent)'
-      }
+    sx={{
+      mt: { xs: 7, md: 10 },
+      pt: { xs: 6, md: 8 },
+      pb: 3,
+      color: 'text.primary',
+      bgcolor: '#F0F4FA',
+      borderTop: '1px solid rgba(38, 54, 74, 0.08)',
     }}
   >
-    {/* Background geometric patterns */}
-    <Box sx={{
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      overflow: 'hidden',
-      pointerEvents: 'none',
-      opacity: 0.1,
-      zIndex: 0
-    }}>
-      {[...Array(3)].map((_, i) => (
-        <Box
-          key={i}
-          sx={{
-            position: 'absolute',
-            width: ['200px', '300px', '250px'][i],
-            height: ['200px', '300px', '250px'][i],
-            background: `linear-gradient(${45 * i}deg, #6495ED15, #87CEEB05)`,
-            borderRadius: i % 2 ? '50%' : '30%',
-            filter: 'blur(40px)',
-            top: ['10%', '50%', '30%'][i],
-            left: ['5%', '70%', '40%'][i],
-            transform: `rotate(${i * 30}deg)`,
-            opacity: 0.4,
-            mixBlendMode: 'soft-light'
-          }}
-        />
-      ))}
-    </Box>
-
-    <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-      <Grid container spacing={6}>
-        <Grid item xs={12} md={6} lg={3}>
-          <Typography 
-            variant="h6" 
-            gutterBottom 
-            sx={{ 
-              fontWeight: 'bold',
-              background: 'linear-gradient(45deg, #6495ED, #87CEEB)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              mb: 3
-            }}
-          >
+    <Container maxWidth="lg">
+      <Grid container spacing={{ xs: 4, md: 6 }}>
+        <Grid size={{ xs: 12, md: 5 }}>
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 700, mb: 1 }}>
             Seen Futures
           </Typography>
-          <Typography 
-            variant="body2" 
-            color="text.secondary" 
-            paragraph
-            sx={{
-              maxWidth: '90%',
-              lineHeight: 1.8
-            }}
-          >
-            Autism specialist providing compassionate, play-based 
-            therapy for children and families.
+          <Typography color="text.secondary" sx={{ maxWidth: 390, mb: 2.5 }}>
+            Compassionate, play-based support for autistic children and their families.
+            Every child deserves to feel seen, safe and supported.
           </Typography>
           <Stack direction="row" spacing={1}>
-            <IconButton 
-              color="primary" 
-              aria-label="Facebook"
-              to="https://www.facebook.com/share/16U9W6RrUY/?mibextid=wwXIfr"
-              component={Link}
-              sx={{ 
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': { 
-                  bgcolor: 'primary.main', 
-                  color: 'white',
-                  transform: 'translateY(-3px)'
-                } 
-              }}
+            <IconButton
+              component="a"
+              href="https://www.facebook.com/share/16U9W6RrUY/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Seen Futures on Facebook"
+              sx={{ color: 'primary.dark', bgcolor: 'rgba(100, 149, 237, 0.1)' }}
             >
               <Facebook />
             </IconButton>
-            <IconButton 
-              color="primary" 
-              aria-label="Instagram"
-              to="https://www.instagram.com/seenfutures?igsh=MW53d2x6ZTJ4ZnpqZQ=="
-              component={Link}
-              sx={{ 
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': { 
-                  bgcolor: 'primary.main', 
-                  color: 'white',
-                  transform: 'translateY(-3px)'
-                } 
-              }}
+            <IconButton
+              component="a"
+              href="https://www.instagram.com/seenfutures?igsh=MW53d2x6ZTJ4ZnpqZQ=="
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Seen Futures on Instagram"
+              sx={{ color: 'primary.dark', bgcolor: 'rgba(100, 149, 237, 0.1)' }}
             >
               <Instagram />
             </IconButton>
           </Stack>
         </Grid>
 
-        <Grid item xs={12} md={6} lg={3}>
-          <Typography 
-            variant="h6" 
-            gutterBottom 
-            sx={{ 
-              fontWeight: 600, 
-              mb: 3,
-              color: 'text.primary'
-            }}
-          >
-            Quick Links
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
+            Explore
           </Typography>
-          <Stack spacing={1.5}>
-            {['About', 'Services', 'FAQ', 'Contact'].map((page) => (
-              <Link
-                key={page}
-                to={`/${page.toLowerCase()}`}
-                style={{ 
-                  color: 'inherit',
-                  textDecoration: 'none',
-                  display: 'block',
-                  transition: 'all 0.3s ease-in-out'
-                }}
-                className="footer-link"
-              >
-                {page}
+          <Stack spacing={1.25}>
+            {quickLinks.map((item) => (
+              <Link key={item.path} to={item.path} className="footer-link">
+                {item.name}
               </Link>
             ))}
           </Stack>
         </Grid>
 
-        <Grid item xs={12} md={6} lg={3}>
-          <Typography 
-            variant="h6" 
-            gutterBottom 
-            sx={{ 
-              fontWeight: 600, 
-              mb: 3,
-              color: 'text.primary'
-            }}
-          >
-            Services
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
+            Get in touch
           </Typography>
-          <Stack spacing={1.5}>
-            {[
-              { name: 'Family Sessions', id: 'individual-therapy' },
-              { name: 'Online Sessions', id: 'group-programs' },
-              { name: 'School Collaboration', id: 'family-coaching' }
-            ].map((service) => (
-              <Link
-                key={service.id}
-                to="/services"
-                style={{ 
-                  color: 'inherit',
-                  textDecoration: 'none',
-                  display: 'block',
-                  transition: 'all 0.3s ease-in-out'
-                }}
-                className="footer-link"
+          <Stack spacing={1.75}>
+            <Stack direction="row" spacing={1.25} alignItems="flex-start">
+              <Phone sx={{ color: 'primary.dark', fontSize: 20, mt: 0.25 }} />
+              <Box component="a" href="tel:07494717859" className="footer-contact-link">
+                07494 717859
+              </Box>
+            </Stack>
+            <Stack direction="row" spacing={1.25} alignItems="flex-start">
+              <Email sx={{ color: 'primary.dark', fontSize: 20, mt: 0.25 }} />
+              <Box
+                component="a"
+                href="mailto:seenfutures.edinburgh@gmail.com"
+                className="footer-contact-link"
               >
-                {service.name}
-              </Link>
-            ))}
-          </Stack>
-        </Grid>
-
-        <Grid item xs={12} md={6} lg={3}>
-          <Typography 
-            variant="h6" 
-            gutterBottom 
-            sx={{ 
-              fontWeight: 600, 
-              mb: 3,
-              color: 'text.primary'
-            }}
-          >
-            Contact Info
-          </Typography>
-          <Stack spacing={3}>
-            <Box 
-              sx={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: 1.5,
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': { transform: 'translateX(8px)' }
-              }}
-            >
-              <Phone 
-                color="primary" 
-                sx={{ 
-                  fontSize: 20,
-                  p: 0.8,
-                  borderRadius: '50%',
-                  bgcolor: 'primary.light',
-                  color: 'primary.dark'
-                }} 
-              />
-              <Typography variant="body2" color="text.secondary">
-                07494717859
-              </Typography>
-            </Box>
-            <Box 
-              sx={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: 1.5,
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': { transform: 'translateX(8px)' }
-              }}
-            >
-              <Email 
-                color="primary" 
-                sx={{ 
-                  fontSize: 20,
-                  p: 0.8,
-                  borderRadius: '50%',
-                  bgcolor: 'primary.light',
-                  color: 'primary.dark'
-                }} 
-              />
-              <Typography variant="body2" color="text.secondary">
                 seenfutures.edinburgh@gmail.com
-              </Typography>
-            </Box>
-            <Box 
-              sx={{ 
-                display: 'flex', 
-                alignItems: 'flex-start', 
-                gap: 1.5,
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': { transform: 'translateX(8px)' }
-              }}
-            >
-              <LocationOn 
-                color="primary" 
-                sx={{ 
-                  fontSize: 20,
-                  p: 0.8,
-                  borderRadius: '50%',
-                  bgcolor: 'primary.light',
-                  color: 'primary.dark',
-                  mt: 0.2
-                }} 
-              />
-              <Typography variant="body2" color="text.secondary">
+              </Box>
+            </Stack>
+            <Stack direction="row" spacing={1.25} alignItems="flex-start">
+              <LocationOn sx={{ color: 'primary.dark', fontSize: 20, mt: 0.25 }} />
+              <Typography color="text.secondary">
                 Edinburgh and West Lothian, Scotland
               </Typography>
-            </Box>
+            </Stack>
           </Stack>
         </Grid>
       </Grid>
 
-      <Divider 
-        sx={{ 
-          my: 6,
-          opacity: 0.1,
-          background: 'linear-gradient(90deg, transparent, rgba(100, 149, 237, 0.5), transparent)'
-        }} 
-      />
-      
-      <Box 
-        sx={{ 
-          display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
-          justifyContent: 'space-between',
-          alignItems: { xs: 'center', sm: 'center' },
-          gap: 2,
-          textAlign: { xs: 'center', sm: 'left' }
-        }}
+      <Divider sx={{ my: 4, borderColor: 'rgba(38, 54, 74, 0.12)' }} />
+
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
+        justifyContent="space-between"
+        alignItems={{ xs: 'flex-start', md: 'center' }}
+        spacing={2}
       >
-        <Typography 
-          variant="body2" 
-          color="text.secondary"
-          sx={{ opacity: 0.8 }}
-        >
+        <Typography variant="body2" color="text.secondary">
           © {new Date().getFullYear()} Seen Futures Autism Therapy. All rights reserved.
         </Typography>
-        <Stack 
-          direction="row" 
-          spacing={3}
-          sx={{ 
-            flexWrap: 'wrap', 
-            justifyContent: 'center',
-            '& a': {
-              transition: 'all 0.3s ease-in-out',
-              '&:hover': {
-                color: 'primary.main',
-                textShadow: '0 0 0.5px currentColor'
-              }
-            }
-          }}
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={{ xs: 1, sm: 2.5 }}
+          sx={{ alignItems: { xs: 'flex-start', sm: 'center' } }}
         >
-          <Link to="/privacy" className="footer-link" component={Link}>
-            Privacy Policy
+          <Link to="/privacy" className="footer-link">
+            Privacy
           </Link>
-          <Link to="/terms" className="footer-link" component={Link}>
+          <Link to="/terms" className="footer-link">
             Terms & Conditions
           </Link>
-          <Link to="/accessibility" className="footer-link" component={Link}>
+          <Link to="/accessibility" className="footer-link">
             Accessibility
           </Link>
         </Stack>
-      </Box>
+      </Stack>
     </Container>
   </Box>
 );

@@ -10,7 +10,7 @@ const Accessibility = () => {
         <Avatar sx={{ bgcolor: 'primary.main', width: 72, height: 72, mx: 'auto', mb: 2 }}>
           <AccessibilityNewIcon fontSize="large" />
         </Avatar>
-        <Typography variant="h2" sx={{ fontWeight: 700, mb: 2, background: 'linear-gradient(135deg, #6495ED 0%, #BFD7FF 100%)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+        <Typography variant="h1" component="h1" sx={{ fontWeight: 700, mb: 2 }}>
           Accessibility Statement
         </Typography>
       </Box>
